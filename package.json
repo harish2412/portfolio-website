@@ -38,12 +38,12 @@
   "main": "index.js",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/jai-vignesh007/My_Portfolio.git"
+    "url": "git+https://github.com/harish2412/portfolio-website.git"
   },
   "author": "",
   "license": "ISC",
   "bugs": {
-    "url": "https://github.com/jai-vignesh007/My_Portfolio/issues"
+    "url": "https://github.com/harish2412/portfolio-website/issues"
   },
-  "homepage": "https://github.com/jai-vignesh007/My_Portfolio#readme"
+  "homepage": "https://github.com/harish2412/portfolio-website#readme"
 }

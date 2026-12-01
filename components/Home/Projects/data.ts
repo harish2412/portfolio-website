@@ -14,7 +14,7 @@ export const PROJECTS: Project[] = [
       "Improved simple query execution match accuracy to 63.34% using RAG for schema retrieval.",
       "Validated generated SQL against SQLite3 database for syntactic and execution correctness.",
     ],
-    repo: "https://github.com/harish2412/NL2SQL-RAG",
+    repo: "https://github.com/harish2412/text2sql",
     images: ["/images/NL2SQL.png", "/images/NL2SQL2.png"],
   },
   {
@@ -29,7 +29,7 @@ export const PROJECTS: Project[] = [
       "Performed preprocessing including handling missing values, scaling, and PCA.",
       "Visualized key features influencing predictions via interactive Tableau dashboards.",
     ],
-    repo: "https://github.com/harish2412/StrokeRiskPrediction",
+    repo: "https://github.com/harish2412/stroke-risk-prediction",
     images: ["/images/StrokeRisk.png"],
   },
   {
@@ -44,7 +44,7 @@ export const PROJECTS: Project[] = [
       "Identified station utilization rates and peak usage times.",
       "Developed Tableau dashboards for geographical utilization insights.",
     ],
-    repo: "https://github.com/harish2412/EVChargingAnalysis",
+    repo: "https://github.com/harish2412/ev-charging-database",
     images: ["/images/EVCharging.png"],
   }
 ];
