@@ -34,15 +34,16 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "ev-charging",
-    title: "EV Vehicle Charging Analysis",
-    blurb: "Analyzed EV charging session data to forecast demand.",
+    title: "EV Charging Database",
+    blurb: "MySQL and MongoDB database design for an e-bike charging service.",
     description:
-      "Designed optimized SQL Server schema and real-time ingestion pipelines for EV charging station data. Applied statistical analysis to detect patterns and forecast energy demand.",
-    tags: ["Data Engineering", "Analytics"],
-    stack: ["SQL Server", "Python", "Pandas", "Matplotlib", "Tableau"],
+      "Designed a database for an e-bike charging service at metro stations, built as both a relational MySQL schema and MongoDB collections. Covers users, bookings, chargers, charging sessions, payments, subscriptions, and technicians.",
+    tags: ["Database Design", "Data Engineering"],
+    stack: ["MySQL", "MongoDB", "Python", "SQLAlchemy", "PyMongo", "Pandas", "Matplotlib"],
     highlights: [
-      "Identified station utilization rates and peak usage times.",
-      "Developed Tableau dashboards for geographical utilization insights.",
+      "Modeled 11 related tables in MySQL Workbench and exported the ER diagram and schema.",
+      "Wrote ten SQL queries covering joins, aggregates, nested and correlated subqueries, EXISTS, ALL, and UNION.",
+      "Mirrored the model as 11 MongoDB collections and queried both databases from Python notebooks.",
     ],
     repo: "https://github.com/harish2412/ev-charging-database",
     images: ["/images/EVCharging.png"],
