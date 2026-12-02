@@ -27,7 +27,7 @@ export const navLinks = [
 
 export const experience = [
   {
-    title: "Researcher",
+    title: "Research Assistant",
     org: "Movement Neuroscience Lab, Northeastern University",
     when: "Now",
     text: "Researching few-shot deep learning for EMG gesture recognition.",
