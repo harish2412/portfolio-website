@@ -139,11 +139,11 @@ body {
 
 /* Faint enough that the regions read as background, in both themes. */
 .map-region {
-  fill-opacity: 0.075;
+  fill-opacity: 0.053;
 }
 
 [data-theme="dark"] .map-region {
-  fill-opacity: 0.09;
+  fill-opacity: 0.063;
 }
 
 .map-point {

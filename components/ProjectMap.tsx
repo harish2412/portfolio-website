@@ -48,7 +48,7 @@ const regions = sites.map(({ p, at }) => ({
 
 export default function ProjectMap() {
   return (
-    <NotebookCell cmd={1} label="display(projects)" status={`${projects.length} points`}>
+    <NotebookCell cmd={1} label="display(projects)" note="k-NN decision regions" status={`${projects.length} points`}>
       {/* The full map needs room for seven labels, so narrower screens get the simple dot row below. */}
       <div className="map-field relative hidden h-[8.25rem] lg:block">
         <svg
