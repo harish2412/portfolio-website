@@ -1,45 +1,27 @@
 # Portfolio Website
 
-My personal portfolio site, live at https://harishpadmanabhan.netlify.app/. It is a single page built with Next.js and hosted on Netlify.
+My personal portfolio site, live at https://harishpadmanabhan.netlify.app. It is one page built with Next.js and Tailwind CSS and hosted on Netlify.
 
 ## What's on the page
 
-The sections run in this order.
+- A short intro with my current focus and links.
+- Project cards. Each one has a short outlook, one key result, the tech, and a link to the repo.
+- What I am working on now, my skills, education, and awards.
+- A contact form that sends messages through Web3Forms, so the site needs no backend.
 
-- **Hero.** My name with rotating titles from a typewriter effect, over an animated particle background.
-- **About.** A short introduction and photo.
-- **Skills.** Skill cards with a tilt effect.
-- **Education.** My degrees and schools.
-- **Experience.** A timeline that animates as you scroll.
-- **Projects.** Searchable project cards with screenshots, tech stack, highlights, and a link to each repo.
-- **Resume.** My resume PDF embedded in the page, with a download link.
-- **Contact.** A form that sends messages through Web3Forms, so the site needs no backend.
-
-## Tech
-
-- Next.js 16 with the App Router, React 19, and TypeScript
-- Tailwind CSS 4
-- Framer Motion for animations
-- typewriter-effect, react-parallax-tilt, and tsParticles for the hero and skills effects
-- react-icons
-- Web3Forms for the contact form
+The site has light and dark themes. It follows the system setting until a visitor picks one. Scroll reveals and hover motion turn off for anyone who has reduced motion set.
 
 ## How to run
 
 ```bash
 npm install
+npm run dev
 ```
 
-The contact form needs a Web3Forms access key. Create `.env.local` in the repo root.
+The contact form needs a Web3Forms access key. Put it in `.env.local` in the repo root.
 
 ```
 NEXT_PUBLIC_WEB3FORMS_KEY=your_key_here
-```
-
-Start the dev server.
-
-```bash
-npm run dev
 ```
 
 Other scripts.
@@ -52,33 +34,34 @@ npm run lint      # ESLint
 
 ## Updating content
 
-- Projects are in `components/Home/Projects/data.ts`.
-- Jobs are in `components/Home/Experience/data.ts`.
-- Nav links are in `constant/constant.ts`.
-- Images are in `public/images/` and the resume is `public/Harish_Padmanabhan_Resume.pdf`.
+- Projects are in `data/projects.ts`. Each card's thumbnail is `public/projects/<slug>.png`.
+- To mark a project as unfinished, give it a `status` such as `"In progress"`. Delete that line when it is done.
+- Everything else on the page is in `data/site.ts`.
+
+## Adding a resume
+
+Drop the PDF in as `public/resume.pdf` and rebuild. Resume links then show up in the header and the intro. Delete the file and rebuild to hide them again.
+
+## Images
+
+The project thumbnails and the social preview image `public/og.png` come from `make_cards.py` in my github-social-cards folder. After running it, copy `0-portfolio-og.png` to `public/og.png` and each `<n>-<slug>.png` to `public/projects/<slug>.png`.
 
 ## Deployment
 
-The live site is hosted on Netlify. Add `NEXT_PUBLIC_WEB3FORMS_KEY` to the Netlify environment variables so the contact form works in production.
+Netlify builds the `main` branch with `npm run build`. The Web3Forms key is set as `NEXT_PUBLIC_WEB3FORMS_KEY` in the Netlify environment variables.
 
 ## Project structure
 
 ```
 app/
-  layout.tsx            Root layout and page metadata
-  page.tsx              Renders the home page
-  globals.css
-components/Home/
-  Home.tsx              Puts the sections in order
-  Hero/                 Hero and particle background
-  About/
-  Skills/
-  Education/
-  Experience/           Timeline and job data
-  Projects/             Project cards and project data
-  Resume/               Embedded resume
-  Contact/              Web3Forms contact form
-  Navbar/               Desktop and mobile nav
-constant/constant.ts    Nav links
-public/                 Images and resume PDF
+  layout.tsx        Metadata, fonts, theme script, header
+  page.tsx          All page sections
+  globals.css       Theme colors and motion
+  sitemap.ts        sitemap.xml
+  robots.ts         robots.txt
+  icon.svg          Favicon
+components/         Header, theme toggle, project card, contact form, icons
+data/               Page content
+lib/resume.ts       Turns resume links on when public/resume.pdf exists
+public/             Photo, project thumbnails, social preview image
 ```

@@ -1,2 +1,134 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  --bg: #f6f6f3;
+  --surface: #ffffff;
+  --raised: #efefea;
+  --fg: #15171c;
+  --muted: #555b67;
+  --line: #e1e1da;
+  --brand: #0e7490;
+  --brand-soft: #0e74901a;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: #0b0d10;
+  --surface: #12151a;
+  --raised: #1a1e25;
+  --fg: #e9ebee;
+  --muted: #9ba2ae;
+  --line: #242932;
+  --brand: #5ccbdc;
+  --brand-soft: #5ccbdc1f;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-brand-soft: var(--brand-soft);
+}
+
+html {
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+}
+
+::selection {
+  background: var(--brand);
+  color: var(--bg);
+}
+
+/* Project accents are too light to read as text on white, so light mode darkens them. */
+.accent {
+  --accent-ink: color-mix(in oklab, var(--accent) 56%, black);
+}
+
+[data-theme="dark"] .accent {
+  --accent-ink: var(--accent);
+}
+
+.hero-backdrop {
+  background:
+    radial-gradient(40rem 24rem at 85% 10%, color-mix(in oklab, #a78bfa 22%, transparent), transparent 70%),
+    radial-gradient(36rem 22rem at 10% 30%, color-mix(in oklab, #22d3ee 18%, transparent), transparent 70%),
+    radial-gradient(30rem 20rem at 60% 90%, color-mix(in oklab, #fbbf24 12%, transparent), transparent 70%);
+}
+
+.hero-grid {
+  background-image:
+    linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at 50% 30%, black 20%, transparent 70%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+    transition-delay: var(--delay, 0ms);
+  }
+
+  .js [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  .rise {
+    animation: rise 0.8s var(--ease) both;
+    animation-delay: var(--delay, 0ms);
+  }
+
+  .lift {
+    transition: transform 0.35s var(--ease), border-color 0.35s ease, box-shadow 0.35s ease;
+  }
+
+  .lift:hover {
+    transform: translateY(-4px);
+  }
+
+  .zoom {
+    transition: transform 0.6s var(--ease);
+  }
+
+  .group:hover .zoom {
+    transform: scale(1.04);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.35s;
+}
