@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { navLinks, profile } from "@/data/site";
 import { CloseIcon, MenuIcon } from "./Icons";
+import LogoMark from "./LogoMark";
 import ThemeToggle from "./ThemeToggle";
 
 export default function Header({ resumeHref }: { resumeHref?: string }) {
@@ -23,12 +24,7 @@ export default function Header({ resumeHref }: { resumeHref?: string }) {
     <header className="sticky top-0 z-50 border-b border-line/70 bg-bg/80 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
         <Link href="/" className="flex items-center gap-2.5 font-semibold tracking-tight">
-          <span
-            aria-hidden="true"
-            className="grid h-8 w-8 place-items-center rounded-lg bg-fg font-mono text-xs font-bold text-bg"
-          >
-            HP
-          </span>
+          <LogoMark className="h-8 w-8 rounded-[0.45rem] dark:ring-1 dark:ring-line" />
           <span>{profile.name}</span>
         </Link>
 

@@ -9,6 +9,8 @@ export type Project = {
   tech: string[];
   // Shows a small label on the card. Delete the line once the project is done.
   status?: string;
+  // Hand-placed position on the hero project map, in percent. Related projects sit close together.
+  map: { x: number; y: number };
 };
 
 export const repoUrl = (slug: string) => `https://github.com/harish2412/${slug}`;
@@ -29,6 +31,7 @@ export function usesSkill(project: Project, skill: string) {
 export const projects: Project[] = [
   {
     slug: "multi-agent-metabolic-system",
+    map: { x: 24, y: 34 },
     title: "Multi-Agent Metabolic System",
     domain: "Agentic AI",
     accent: "#A78BFA",
@@ -40,6 +43,7 @@ export const projects: Project[] = [
   },
   {
     slug: "boston311",
+    map: { x: 14, y: 68 },
     title: "Boston 311",
     domain: "MLOps",
     accent: "#FBBF24",
@@ -51,6 +55,7 @@ export const projects: Project[] = [
   },
   {
     slug: "text2sql",
+    map: { x: 33, y: 66 },
     title: "Text2SQL",
     domain: "NLP",
     accent: "#22D3EE",
@@ -62,6 +67,7 @@ export const projects: Project[] = [
   },
   {
     slug: "text-to-image-diffusion",
+    map: { x: 66, y: 62 },
     title: "Text-to-Image Diffusion",
     domain: "Generative AI",
     accent: "#F472B6",
@@ -73,6 +79,7 @@ export const projects: Project[] = [
   },
   {
     slug: "celeba-face-identification",
+    map: { x: 82, y: 34 },
     title: "CelebA Face Identification",
     domain: "Computer Vision",
     accent: "#34D399",
@@ -84,6 +91,7 @@ export const projects: Project[] = [
   },
   {
     slug: "celeba-multi-face-detection",
+    map: { x: 88, y: 52 },
     title: "CelebA Multi-Face Detection",
     domain: "Computer Vision",
     accent: "#34D399",
@@ -95,6 +103,7 @@ export const projects: Project[] = [
   },
   {
     slug: "workforce-taxonomy-engine",
+    map: { x: 45, y: 30 },
     title: "Workforce Taxonomy Engine",
     domain: "Skill Taxonomy",
     accent: "#FB923C",

@@ -78,18 +78,22 @@ export const volunteering = [
 
 export const skills = [
   {
+    key: "harish.skills.ml",
     group: "ML and Deep Learning",
     items: ["PyTorch", "TensorFlow", "Hugging Face", "scikit-learn", "XGBoost", "OpenCV"],
   },
   {
+    key: "harish.skills.llm",
     group: "LLMs and Agents",
     items: ["LangGraph", "RAG", "MCP", "Hugging Face Transformers", "FAISS", "Vertex AI", "Streamlit"],
   },
   {
+    key: "harish.skills.data",
     group: "Data Engineering",
     items: ["Python", "SQL", "Airflow", "BigQuery", "Databricks", "dbt", "Snowflake", "MongoDB"],
   },
   {
+    key: "harish.skills.cloud",
     group: "Cloud and MLOps",
     items: ["Google Cloud", "AWS", "Cloud Run", "Docker", "Terraform", "FastAPI", "GitHub Actions"],
   },
@@ -113,7 +117,11 @@ export const awards = [
   { title: "Google Cloud Digital Leader", detail: "Certified in 2023" },
 ];
 
-export const currently = [
-  "Working toward the Databricks Data Engineer Associate certification",
-  "Building data platforms with Databricks, dbt, and Snowflake",
-];
+export const now = {
+  query: "SELECT focus, detail FROM harish.profile.now WHERE status = 'active';",
+  rows: [
+    { focus: "research", detail: "Few-shot EMG gesture recognition" },
+    { focus: "teaching", detail: "TA, Deep Learning for AI" },
+    { focus: "learning", detail: "Databricks Data Engineer Associate" },
+  ],
+};

@@ -11,6 +11,7 @@ export default function ProjectCard({ project, lone = false, delay = 0 }: Props)
 
   return (
     <div
+      id={`project-${project.slug}`}
       data-reveal
       style={{ "--delay": `${delay}ms` } as CSSProperties}
       className={lone ? "md:col-span-2 md:mx-auto md:w-[calc(50%-0.75rem)]" : undefined}

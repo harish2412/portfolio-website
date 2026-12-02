@@ -15,11 +15,31 @@ export function SkillFilterProvider({ children }: { children: ReactNode }) {
 
 const countFor = (skill: string) => projects.filter((p) => usesSkill(p, skill)).length;
 
-export function SkillChip({ skill }: { skill: string }) {
+type ChipProps = { skill: string; icon?: string };
+
+function ChipLabel({ skill, icon }: ChipProps) {
+  return (
+    <>
+      {icon && (
+        <svg aria-hidden="true" className="h-3.5 w-3.5 shrink-0 fill-current">
+          <use href={`#${icon}`} />
+        </svg>
+      )}
+      {skill}
+    </>
+  );
+}
+
+export function SkillChip({ skill, icon }: ChipProps) {
   const { active, toggle } = useContext(FilterContext);
+  const shape = "inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm";
 
   if (countFor(skill) === 0) {
-    return <span className="inline-block rounded-full border border-transparent bg-raised px-3 py-1.5 text-sm">{skill}</span>;
+    return (
+      <span className={`${shape} border-transparent bg-raised`}>
+        <ChipLabel skill={skill} icon={icon} />
+      </span>
+    );
   }
 
   const pressed = active === skill;
@@ -28,11 +48,11 @@ export function SkillChip({ skill }: { skill: string }) {
       type="button"
       aria-pressed={pressed}
       onClick={() => toggle(skill)}
-      className={`rounded-full border px-3 py-1.5 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
+      className={`${shape} transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
         pressed ? "border-fg bg-fg text-bg" : "border-line bg-surface hover:border-brand hover:text-brand"
       }`}
     >
-      {skill}
+      <ChipLabel skill={skill} icon={icon} />
     </button>
   );
 }

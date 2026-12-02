@@ -124,9 +124,72 @@ body {
   }
 }
 
+.map-field {
+  background-image: radial-gradient(color-mix(in oklab, var(--fg) 12%, transparent) 1px, transparent 1.5px);
+  background-size: 22px 22px;
+}
+
+/* Soft density patches behind each group of related projects, like a 2D embedding plot. */
+.map-density {
+  background:
+    radial-gradient(20rem 7rem at 25% 55%, color-mix(in oklab, #22d3ee 10%, transparent), transparent 70%),
+    radial-gradient(12rem 6rem at 45% 30%, color-mix(in oklab, #fb923c 7%, transparent), transparent 70%),
+    radial-gradient(16rem 7rem at 80% 48%, color-mix(in oklab, #34d399 11%, transparent), transparent 70%);
+}
+
+.map-dot > span:nth-child(2) {
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--accent) 18%, transparent);
+}
+
+.map-halo {
+  background: color-mix(in oklab, var(--accent) 22%, transparent);
+  opacity: 0;
+}
+
+.map-tip {
+  opacity: 0;
+}
+
+.map-dot:hover,
+.map-dot:focus-visible {
+  z-index: 20;
+}
+
+.map-dot:hover .map-halo,
+.map-dot:focus-visible .map-halo,
+.map-dot:hover .map-tip,
+.map-dot:focus-visible .map-tip {
+  opacity: 1;
+}
+
+.map-dot:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Marks the card a map dot jumped to. */
+[id^="project-"]:target > article {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
+  }
+
+  .map-halo,
+  .map-tip {
+    transition: opacity 0.2s ease, transform 0.3s var(--ease);
+  }
+
+  .map-halo {
+    transform: scale(0.5);
+  }
+
+  .map-dot:hover .map-halo,
+  .map-dot:focus-visible .map-halo {
+    transform: scale(1.35);
   }
 
   body {

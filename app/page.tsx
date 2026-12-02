@@ -4,10 +4,13 @@ import ContactForm from "@/components/ContactForm";
 import HeroSpotlight from "@/components/HeroSpotlight";
 import { ArrowIcon, FileIcon, GitHubIcon, LinkedInIcon, MailIcon } from "@/components/Icons";
 import ProjectCard from "@/components/ProjectCard";
+import ProjectMap from "@/components/ProjectMap";
 import Section from "@/components/Section";
 import { FilterStatus, SkillChip, SkillFilterProvider } from "@/components/SkillFilter";
+import { SkillIconSprite, skillIconId } from "@/components/SkillIcons";
+import SqlCell from "@/components/SqlCell";
 import { projects, usesSkill } from "@/data/projects";
-import { awards, currently, education, experience, profile, SITE_URL, skills, volunteering } from "@/data/site";
+import { awards, education, experience, profile, SITE_URL, skills, tagline, volunteering } from "@/data/site";
 import { hasResume, resumeHref } from "@/lib/resume";
 
 const personJsonLd = {
@@ -20,12 +23,6 @@ const personJsonLd = {
   sameAs: [profile.github, profile.linkedin],
 };
 
-const highlights = [
-  { value: "2nd place", label: "Google MLOps Expo 2025" },
-  { value: "92.36%", label: "Top 1 accuracy across 5,000 faces" },
-  { value: "44.96%", label: "Execution accuracy on Spider" },
-];
-
 const filterSkills = skills.flatMap((g) => g.items).filter((skill) => projects.some((p) => usesSkill(p, skill)));
 
 const delay = (ms: number) => ({ "--delay": `${ms}ms` }) as CSSProperties;
@@ -37,6 +34,7 @@ export default function Home() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
+      <SkillIconSprite />
 
       <SkillFilterProvider>
         <main id="main">
@@ -57,7 +55,7 @@ export default function Home() {
 
                 <h1 className="mt-6 text-5xl font-semibold tracking-tight sm:text-6xl lg:text-7xl">{profile.name}</h1>
                 <p className="rise mt-3 font-mono text-sm uppercase tracking-[0.2em] text-brand" style={delay(80)}>
-                  {profile.role} · {profile.location}
+                  {tagline} · {profile.location}
                 </p>
 
                 <p className="rise mt-7 max-w-xl text-xl leading-relaxed sm:text-2xl" style={delay(160)}>
@@ -114,15 +112,8 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="relative mx-auto max-w-6xl px-5 pb-12 sm:px-8">
-              <dl className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3">
-                {highlights.map((h, i) => (
-                  <div key={h.label} data-reveal style={delay(i * 90)} className="flex flex-col bg-surface px-6 py-5">
-                    <dt className="text-sm text-muted">{h.label}</dt>
-                    <dd className="order-first text-2xl font-semibold tracking-tight">{h.value}</dd>
-                  </div>
-                ))}
-              </dl>
+            <div data-reveal className="relative mx-auto max-w-6xl px-5 pb-12 sm:px-8">
+              <ProjectMap />
             </div>
           </section>
 
@@ -136,7 +127,7 @@ export default function Home() {
               <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-muted">Filter by skill</p>
               <div className="mt-3 flex flex-wrap gap-2">
                 {filterSkills.map((skill) => (
-                  <SkillChip key={skill} skill={skill} />
+                  <SkillChip key={skill} skill={skill} icon={skillIconId(skill)} />
                 ))}
               </div>
               <div className="mt-2">
@@ -204,11 +195,12 @@ export default function Home() {
             <div className="grid gap-5 sm:grid-cols-2">
               {skills.map((s, i) => (
                 <div key={s.group} data-reveal style={delay((i % 2) * 90)} className="rounded-2xl border border-line bg-surface p-6">
-                  <h3 className="font-semibold">{s.group}</h3>
+                  <p className="font-mono text-xs text-brand">{s.key}</p>
+                  <h3 className="mt-1 font-semibold">{s.group}</h3>
                   <ul className="mt-4 flex flex-wrap gap-2">
                     {s.items.map((item) => (
                       <li key={item}>
-                        <SkillChip skill={item} />
+                        <SkillChip skill={item} icon={skillIconId(item)} />
                       </li>
                     ))}
                   </ul>
@@ -223,14 +215,9 @@ export default function Home() {
                 <div data-reveal className="space-y-5 text-lg leading-relaxed">
                   <p>{profile.summary}</p>
                   <p className="text-muted">{profile.focus}</p>
-                  <ul className="space-y-3 pt-2 text-base">
-                    {currently.map((item) => (
-                      <li key={item} className="flex gap-3">
-                        <span aria-hidden="true" className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
+                  <div className="pt-2">
+                    <SqlCell />
+                  </div>
                 </div>
 
                 <div data-reveal style={delay(90)} className="space-y-8">
