@@ -16,8 +16,10 @@ export const profile = {
   seeking: "Open to full time AI, ML, and data roles",
 };
 
+export const tagline = "AI, ML, and Data";
+
 export const description =
-  "Harish Padmanabhan is an AI and ML engineer in Boston. He builds ML and LLM systems end to end, from data pipelines to agents that check their own answers.";
+  "Harish Padmanabhan works in AI, ML, and data in Boston. He builds ML and LLM systems end to end, from data pipelines to agents that check their own answers.";
 
 export const navLinks = [
   { href: "/#projects", label: "Projects" },

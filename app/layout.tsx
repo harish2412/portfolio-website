@@ -3,14 +3,14 @@ import { Geist, Geist_Mono } from "next/font/google";
 import Script from "next/script";
 import Header from "@/components/Header";
 import RevealOnScroll from "@/components/RevealOnScroll";
-import { description, profile, SITE_URL } from "@/data/site";
+import { description, profile, SITE_URL, tagline } from "@/data/site";
 import { hasResume, resumeHref } from "@/lib/resume";
 import "./globals.css";
 
 const sans = Geist({ subsets: ["latin"], variable: "--font-geist-sans" });
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
 
-const title = `${profile.name} | ${profile.role}`;
+const title = `${profile.name} | ${tagline}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     siteName: profile.name,
     title,
     description,
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: `${profile.name}, ${profile.role}` }],
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: `${profile.name}, ${tagline}` }],
   },
   twitter: {
     card: "summary_large_image",

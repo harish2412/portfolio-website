@@ -44,10 +44,10 @@ export const projects: Project[] = [
     domain: "MLOps",
     accent: "#FBBF24",
     outlook:
-      "Airflow pipelines pull 311 cases from Boston's open data portal. They map the city's old and new case systems into one schema and load the result into BigQuery.",
+      "Airflow and BigQuery pipelines load the city's 311 cases, and an XGBoost model ranks open cases by priority. A RAG chatbot answers plain English questions about the data, using FAISS to find the right tables and a SQL generation model fine-tuned on Vertex AI to write the query.",
     result: "2nd place at the Google MLOps Expo 2025",
     credit: "Team project at Northeastern",
-    tech: ["Airflow", "BigQuery", "GCS", "Docker"],
+    tech: ["Airflow", "BigQuery", "Vertex AI", "FAISS", "RAG", "Cloud Run"],
   },
   {
     slug: "text2sql",
