@@ -56,11 +56,23 @@ body {
 
 /* Project accents are too light to read as text on white, so light mode darkens them. */
 .accent {
-  --accent-ink: color-mix(in oklab, var(--accent) 56%, black);
+  --accent-ink: color-mix(in oklab, var(--accent) 46%, black);
 }
 
 [data-theme="dark"] .accent {
   --accent-ink: var(--accent);
+}
+
+/* Filter states only change paint, never size, so picking a skill does not shift the grid.
+   Non-matching cards fade only their thumbnail, which keeps their text at full contrast. */
+[data-filter="dim"] .thumb {
+  opacity: 0.25;
+  filter: grayscale(1);
+}
+
+[data-filter="match"] {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent), 0 24px 48px -30px var(--accent);
 }
 
 .hero-backdrop {
@@ -139,7 +151,10 @@ body {
   }
 
   .lift {
-    transition: transform 0.35s var(--ease), border-color 0.35s ease, box-shadow 0.35s ease;
+    transition:
+      transform 0.35s var(--ease),
+      border-color 0.35s ease,
+      box-shadow 0.35s ease;
   }
 
   .lift:hover {
@@ -147,7 +162,7 @@ body {
   }
 
   .zoom {
-    transition: transform 0.6s var(--ease);
+    transition: transform 0.6s var(--ease), opacity 0.35s ease, filter 0.35s ease;
   }
 
   .group:hover .zoom {

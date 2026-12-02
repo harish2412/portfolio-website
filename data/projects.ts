@@ -13,6 +13,19 @@ export type Project = {
 
 export const repoUrl = (slug: string) => `https://github.com/harish2412/${slug}`;
 
+// Skills that a project uses under a different tech name, so the skills filter can find it.
+const skillAliases: Record<string, string[]> = {
+  "Hugging Face": ["Diffusers"],
+  "Hugging Face Transformers": ["T5", "CLIP"],
+  RAG: ["FAISS"],
+  "Google Cloud": ["BigQuery", "GCS"],
+  SQL: ["SQLite", "BigQuery"],
+};
+
+export function usesSkill(project: Project, skill: string) {
+  return [skill, ...(skillAliases[skill] ?? [])].some((name) => project.tech.includes(name));
+}
+
 export const projects: Project[] = [
   {
     slug: "multi-agent-metabolic-system",
@@ -34,7 +47,7 @@ export const projects: Project[] = [
       "Airflow pipelines pull 311 cases from Boston's open data portal. They map the city's old and new case systems into one schema and load the result into BigQuery.",
     result: "2nd place at the Google MLOps Expo 2025",
     credit: "Team project at Northeastern",
-    tech: ["Airflow", "BigQuery", "GCS", "Docker", "Python"],
+    tech: ["Airflow", "BigQuery", "GCS", "Docker"],
   },
   {
     slug: "text2sql",

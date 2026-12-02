@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import Script from "next/script";
 import Header from "@/components/Header";
 import RevealOnScroll from "@/components/RevealOnScroll";
 import { description, profile, SITE_URL } from "@/data/site";
@@ -13,7 +14,7 @@ const title = `${profile.name} | ${profile.role}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title,
+  title: { default: title, template: `%s | ${profile.name}` },
   description,
   alternates: { canonical: "/" },
   authors: [{ name: profile.name, url: SITE_URL }],
@@ -40,6 +41,9 @@ export const viewport: Viewport = {
   ],
 };
 
+// Read at build time. The beacon only ships once the token is set in the Netlify environment.
+const analyticsToken = process.env.CF_WEB_ANALYTICS_TOKEN;
+
 // Runs before first paint so the saved or system theme shows without a flash.
 const themeScript = `(function(){var d=document.documentElement;d.classList.add("js");var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.dataset.theme=t})()`;
 
@@ -59,6 +63,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header resumeHref={hasResume ? resumeHref : undefined} />
         {children}
         <RevealOnScroll />
+        {analyticsToken && (
+          <Script
+            src="https://static.cloudflareinsights.com/beacon.min.js"
+            data-cf-beacon={JSON.stringify({ token: analyticsToken })}
+            strategy="afterInteractive"
+          />
+        )}
       </body>
     </html>
   );
