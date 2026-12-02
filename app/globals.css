@@ -70,12 +70,46 @@ body {
     radial-gradient(30rem 20rem at 60% 90%, color-mix(in oklab, #fbbf24 12%, transparent), transparent 70%);
 }
 
-.hero-grid {
+.hero-dots {
+  background-image: radial-gradient(color-mix(in oklab, var(--fg) 16%, transparent) 1px, transparent 1.5px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, black 35%, transparent 85%);
+}
+
+/* The spotlight is a small layer moved with transform. Its dots are shifted back by the same
+   amount so they sit exactly on the base grid, and only this square repaints as it moves. */
+.hero-spotlight {
+  display: none;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 420px;
+  height: 420px;
+  pointer-events: none;
+  opacity: 0;
   background-image:
-    linear-gradient(to right, var(--line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(ellipse at 50% 30%, black 20%, transparent 70%);
+    radial-gradient(color-mix(in oklab, var(--brand) 85%, transparent) 1.25px, transparent 1.75px),
+    radial-gradient(circle, color-mix(in oklab, #a78bfa 14%, transparent), transparent 65%);
+  background-size: 22px 22px, 100% 100%;
+  background-position: calc(var(--sx, 0px) * -1) calc(var(--sy, 0px) * -1), 0 0;
+  mask-image: radial-gradient(circle, black 10%, transparent 68%);
+  transform: translate3d(var(--sx, 0px), var(--sy, 0px), 0);
+  transition: opacity 0.5s ease;
+  will-change: transform;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .hero-spotlight {
+    display: block;
+  }
+
+  .hero-spotlight.is-on {
+    opacity: 0.55;
+  }
+
+  [data-theme="dark"] .hero-spotlight.is-on {
+    opacity: 0.7;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {

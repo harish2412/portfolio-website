@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import ContactForm from "@/components/ContactForm";
+import HeroSpotlight from "@/components/HeroSpotlight";
 import { ArrowIcon, FileIcon, GitHubIcon, LinkedInIcon, MailIcon } from "@/components/Icons";
 import ProjectCard from "@/components/ProjectCard";
 import Section from "@/components/Section";
@@ -37,7 +38,8 @@ export default function Home() {
       <main id="main">
         <section id="top" className="relative overflow-hidden">
           <div aria-hidden="true" className="hero-backdrop absolute inset-0" />
-          <div aria-hidden="true" className="hero-grid absolute inset-0 opacity-60" />
+          <div aria-hidden="true" className="hero-dots absolute inset-0" />
+          <HeroSpotlight />
 
           <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 pb-20 pt-16 sm:px-8 md:grid-cols-[1.4fr_1fr] md:pb-28 md:pt-24">
             <div>
