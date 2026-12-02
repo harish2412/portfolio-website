@@ -35,17 +35,16 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f6f6f3" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b0d10" },
-  ],
+  themeColor: "#0b0d10",
 };
 
 // Read at build time. The beacon only ships once the token is set in the Netlify environment.
 const analyticsToken = process.env.CF_WEB_ANALYTICS_TOKEN;
 
-// Runs before first paint so the saved or system theme shows without a flash.
-const themeScript = `(function(){var d=document.documentElement;d.classList.add("js");var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.dataset.theme=t})()`;
+// Runs before first paint so the theme shows without a flash. Dark is the default until a visitor picks light.
+// Netlify's production CDN adds a comment and line breaks to <head>. React rejects the stray whitespace when it
+// hydrates and then rebuilds the page, so the script removes empty text nodes from <head> first.
+const themeScript = `(function(){var d=document.documentElement,n=document.head.firstChild,x;while(n){x=n.nextSibling;if(n.nodeType===3&&!n.data.trim())n.remove();n=x}d.classList.add("js");var t;try{t=localStorage.getItem("theme")}catch(e){}d.dataset.theme=t==="light"?"light":"dark"})()`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

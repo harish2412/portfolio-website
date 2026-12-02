@@ -10,7 +10,7 @@ My personal portfolio site, live at https://harishpadmanabhan.netlify.app. It is
 - My experience, skills, education, and awards.
 - A contact form that sends messages through Web3Forms, so the site needs no backend.
 
-The site has light and dark themes. It follows the system setting until a visitor picks one. Scroll reveals and hover motion turn off for anyone who has reduced motion set.
+The site has light and dark themes. It starts in dark mode, and a visitor can switch to light with the toggle. Scroll reveals and hover motion turn off for anyone who has reduced motion set.
 
 ## How to run
 
