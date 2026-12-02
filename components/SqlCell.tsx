@@ -18,7 +18,7 @@ export default function SqlCell() {
   const columns = Object.keys(now.rows[0]) as (keyof (typeof now.rows)[number])[];
 
   return (
-    <NotebookCell cmd={2} label="SQL" status={`${now.rows.length} rows`}>
+    <NotebookCell cmd={3} label="SQL" status={`${now.rows.length} rows`}>
       <pre className="overflow-x-auto whitespace-pre-wrap break-words border-b border-line px-4 py-4 text-[0.8rem] leading-relaxed">
         <code>{highlight(now.query)}</code>
       </pre>

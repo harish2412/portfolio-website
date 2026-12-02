@@ -5,6 +5,7 @@ import HeroSpotlight from "@/components/HeroSpotlight";
 import { ArrowIcon, FileIcon, GitHubIcon, LinkedInIcon, MailIcon } from "@/components/Icons";
 import ProjectCard from "@/components/ProjectCard";
 import ProjectMap from "@/components/ProjectMap";
+import RoleTree from "@/components/RoleTree";
 import Section from "@/components/Section";
 import { FilterStatus, SkillChip, SkillFilterProvider } from "@/components/SkillFilter";
 import { SkillIconSprite, skillIconId } from "@/components/SkillIcons";
@@ -123,6 +124,10 @@ export default function Home() {
             title="Selected work"
             intro="ML, LLM, and data projects. Each card links to its repo, where the README explains the method and where every number comes from."
           >
+            <div data-reveal className="mb-10">
+              <RoleTree />
+            </div>
+
             <div data-reveal className="mb-8">
               <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-muted">Filter by skill</p>
               <div className="mt-3 flex flex-wrap gap-2">

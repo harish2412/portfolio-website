@@ -80,7 +80,21 @@ export const skills = [
   {
     key: "harish.skills.ml",
     group: "ML and Deep Learning",
-    items: ["PyTorch", "TensorFlow", "Hugging Face", "scikit-learn", "XGBoost", "OpenCV"],
+    items: ["PyTorch", "TensorFlow", "Hugging Face", "scikit-learn", "OpenCV"],
+  },
+  {
+    key: "harish.skills.models",
+    group: "Classic ML Models",
+    items: [
+      "Logistic regression",
+      "Decision trees",
+      "Random forests",
+      "XGBoost",
+      "k-nearest neighbors",
+      "SVM",
+      "K-Means",
+      "LDA",
+    ],
   },
   {
     key: "harish.skills.llm",

@@ -23,10 +23,33 @@ const skillAliases: Record<string, string[]> = {
   RAG: ["FAISS"],
   "Google Cloud": ["BigQuery", "GCS"],
   SQL: ["SQLite", "BigQuery"],
+  "K-Means": ["k-means"],
 };
 
+const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+// A skill counts when it is one of the card's tech chips, or when the card's own outlook names it.
 export function usesSkill(project: Project, skill: string) {
-  return [skill, ...(skillAliases[skill] ?? [])].some((name) => project.tech.includes(name));
+  const names = [skill, ...(skillAliases[skill] ?? [])];
+  return names.some(
+    (name) => project.tech.includes(name) || new RegExp(`\\b${escape(name)}\\b`).test(project.outlook),
+  );
+}
+
+export type Role = { id: string; label: string; domains?: string[]; skills?: string[] };
+
+// Branches of the hiring decision tree. Each one is a plain rule on a card's domain or tech.
+export const roles: Role[] = [
+  { id: "ml", label: "ML engineer", domains: ["Agentic AI", "MLOps", "NLP"] },
+  { id: "data-eng", label: "Data engineer", skills: ["Airflow", "BigQuery", "SQL"] },
+  { id: "data-sci", label: "Data scientist", skills: ["SciPy", "pandas", "K-Means", "XGBoost"] },
+  { id: "cv", label: "Computer vision", domains: ["Computer Vision", "Generative AI"] },
+];
+
+export function fitsRole(project: Project, role: Role) {
+  return (
+    (role.domains ?? []).includes(project.domain) || (role.skills ?? []).some((skill) => usesSkill(project, skill))
+  );
 }
 
 export const projects: Project[] = [
